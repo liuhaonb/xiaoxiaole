@@ -360,7 +360,6 @@
                     <span class="score-value" id="score">0</span>
                 </div>
                 <div class="button-group">
-                    <button class="game-btn start-btn" id="start-btn">开始游戏</button>
                     <button class="game-btn restart-btn" id="restart-btn">重新开始</button>
                 </div>
             </div>
@@ -394,7 +393,6 @@
         // ==================== DOM 元素引用 ====================
         const boardElement = document.getElementById('game-board');
         const scoreElement = document.getElementById('score');
-        const startBtn = document.getElementById('start-btn');
         const restartBtn = document.getElementById('restart-btn');
         const welcomeScreen = document.getElementById('welcome-screen');
         const gameArea = document.getElementById('game-area');
@@ -826,9 +824,6 @@
             updateScore();
             initializeBoard();
             renderBoard();
-            
-            startBtn.disabled = true;
-            startBtn.style.opacity = '0.5';
         }
 
         /**
@@ -844,15 +839,11 @@
             initializeBoard();
             renderBoard();
             
-            startBtn.disabled = false;
-            startBtn.style.opacity = '1';
-            
             // 自动开始游戏
             startGame();
         }
 
         // ==================== 事件监听器 ====================
-        startBtn.addEventListener('click', startGame);
         restartBtn.addEventListener('click', restartGame);
         welcomeStartBtn.addEventListener('click', startGame);
 
