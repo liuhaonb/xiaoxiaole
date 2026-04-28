@@ -214,6 +214,80 @@
             }
         }
 
+        /* 开场界面样式 */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-emojis {
+            font-size: 48px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-description {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .welcome-features {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .welcome-btn {
+            padding: 18px 48px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .welcome-btn:active {
+            transform: translateY(0);
+        }
+
+        /* 游戏区域 - 默认隐藏，游戏开始后显示 */
+        .game-area {
+            display: none;
+        }
+
+        .game-area.visible {
+            display: block;
+        }
+
         /* 响应式设计 */
         @media (max-width: 600px) {
             .game-container {
@@ -222,6 +296,22 @@
 
             .game-title {
                 font-size: 28px;
+            }
+
+            .welcome-title {
+                font-size: 32px;
+            }
+
+            .welcome-emojis {
+                font-size: 36px;
+            }
+
+            .welcome-description {
+                font-size: 16px;
+            }
+
+            .welcome-features {
+                font-size: 14px;
             }
 
             .info-bar {
@@ -244,24 +334,41 @@
 </head>
 <body>
     <div class="game-container">
-        <!-- 游戏标题 -->
-        <h1 class="game-title">消消乐小游戏</h1>
-        
-        <!-- 信息栏：得分和按钮 -->
-        <div class="info-bar">
-            <div class="score-display">
-                <span class="score-label">得分:</span>
-                <span class="score-value" id="score">0</span>
-            </div>
-            <div class="button-group">
-                <button class="game-btn start-btn" id="start-btn">开始游戏</button>
-                <button class="game-btn restart-btn" id="restart-btn">重新开始</button>
-            </div>
+        <!-- 开场界面 -->
+        <div class="welcome-screen" id="welcome-screen">
+            <h1 class="welcome-title">🍎 消消乐小游戏 🍊</h1>
+            <div class="welcome-emojis">🍎 🍊 🍋 🍇 🍓 🍒</div>
+            <p class="welcome-description">经典消除类游戏，休闲解压必备！</p>
+            <p class="welcome-features">
+                🎮 点击选中方块，交换相邻方块<br>
+                🔗 三个或更多相同方块相连即可消除<br>
+                ⭐ 消除越多，得分越高！<br>
+                🎯 挑战你的最高分！
+            </p>
+            <button class="welcome-btn" id="welcome-start-btn">开始游戏</button>
         </div>
         
-        <!-- 游戏棋盘 -->
-        <div class="board-container">
-            <div id="game-board"></div>
+        <!-- 游戏区域 -->
+        <div class="game-area" id="game-area">
+            <!-- 游戏标题 -->
+            <h1 class="game-title">消消乐小游戏</h1>
+            
+            <!-- 信息栏：得分和按钮 -->
+            <div class="info-bar">
+                <div class="score-display">
+                    <span class="score-label">得分:</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="button-group">
+                    <button class="game-btn start-btn" id="start-btn">开始游戏</button>
+                    <button class="game-btn restart-btn" id="restart-btn">重新开始</button>
+                </div>
+            </div>
+            
+            <!-- 游戏棋盘 -->
+            <div class="board-container">
+                <div id="game-board"></div>
+            </div>
         </div>
     </div>
 
@@ -289,6 +396,9 @@
         const scoreElement = document.getElementById('score');
         const startBtn = document.getElementById('start-btn');
         const restartBtn = document.getElementById('restart-btn');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const gameArea = document.getElementById('game-area');
+        const welcomeStartBtn = document.getElementById('welcome-start-btn');
 
         // ==================== 工具函数 ====================
 
@@ -695,10 +805,21 @@
         }
 
         /**
+         * 显示游戏区域，隐藏欢迎界面
+         */
+        function showGameArea() {
+            welcomeScreen.style.display = 'none';
+            gameArea.classList.add('visible');
+        }
+
+        /**
          * 开始游戏
          */
         function startGame() {
             if (gameStarted) return;
+            
+            // 显示游戏区域
+            showGameArea();
             
             gameStarted = true;
             score = 0;
@@ -733,11 +854,11 @@
         // ==================== 事件监听器 ====================
         startBtn.addEventListener('click', startGame);
         restartBtn.addEventListener('click', restartGame);
+        welcomeStartBtn.addEventListener('click', startGame);
 
         // ==================== 初始化 ====================
-        // 页面加载时初始化棋盘（但不开始游戏）
-        initializeBoard();
-        renderBoard();
+        // 页面加载时只显示欢迎界面，不初始化棋盘
+        // 棋盘将在用户点击"开始游戏"后初始化
     </script>
 </body>
 </html>
